@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omni AI - Your Personal Sidebar AI Assistant (BYOK)</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Omni AI is an extremely lightweight browser sidebar chatbot. Bring Your Own Key (BYOK) for DeepSeek, OpenAI, Claude, Gemini, and Groq. Zero data collection, 100% local.">
+  <meta name="keywords" content="AI sidebar, browser extension, DeepSeek, OpenAI API, Claude API, BYOK, ChatGPT sidepanel">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+              950: '#451a03',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom CSS transitions & animations */
+    .glow {
+      box-shadow: 0 0 40px -5px rgba(99, 102, 241, 0.15);
+    }
+    .glow-amber {
+      box-shadow: 0 0 40px -5px rgba(245, 158, 11, 0.15);
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-amber-text {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-[#030712] text-gray-100 min-h-screen overflow-x-hidden selection:bg-indigo-500/30 selection:text-white">
+
+  <!-- ================= Navigation Header ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[9px] bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg text-lg">✨</div>
+      <span class="font-outfit font-black text-xl tracking-tight text-white">Omni AI</span>
+    </div>
+    
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-400">
+      <a href="#features" class="hover:text-white transition">Features</a>
+      <a href="#how-it-works" class="hover:text-white transition">How BYOK Works</a>
+      <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      <a href="mailto:jmeng607@gmail.com" class="hover:text-white transition">Support</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="#pricing" class="hidden sm:inline-flex text-xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3.5 py-1.5 rounded-full hover:bg-amber-400/20 transition">👑 Get Pro</a>
+      <a href="https://chromewebstore.google.com" target="_blank" class="bg-white text-black hover:bg-gray-100 font-bold px-4 py-2 rounded-xl text-sm transition shadow-md shadow-white/5">Install Extension</a>
+    </div>
+  </header>
+
+  <!-- ================= Hero Section ================= -->
+  <section class="relative pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto flex flex-col items-center text-center">
+    <!-- Accent Background Glows -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+    <div class="absolute top-1/3 left-1/3 w-72 h-72 bg-purple-600/15 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-300 text-xs font-bold tracking-wide mb-6">
+      <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></span>
+      Chrome & Edge Extension MVP is Live
+    </div>
+
+    <!-- Title -->
+    <h1 class="font-outfit font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.1] mb-6 max-w-4xl">
+      Your AI Assistant,<br class="hidden sm:inline">
+      Right in Your <span class="gradient-text">Browser Sidebar</span>.
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-gray-400 font-medium text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
+      The ultimate lightweight, zero-tracking AI sidepanel. Bring Your Own Key (BYOK) for DeepSeek, OpenAI, Claude, Gemini & Groq. Everything is stored 100% locally.
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row gap-4 mb-16 w-full sm:w-auto">
+      <a href="https://chromewebstore.google.com" target="_blank" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-8 py-4 rounded-2xl transition shadow-lg shadow-indigo-500/10 flex items-center justify-center gap-2 text-base">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 18c-3.313 0-6-2.687-6-6s2.687-6 6-6 6 2.687 6 6-2.687 6-6 6z"/></svg>
+        Add to Chrome (Free)
+      </a>
+      <a href="#pricing" class="bg-gray-900 border border-white/10 hover:border-white/20 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base">
+        View Pricing Options
+      </a>
+    </div>
+
+    <!-- Interactive CSS Extension UI Mockup -->
+    <div class="w-full max-w-4xl border border-white/10 rounded-2xl bg-slate-950/80 shadow-2xl relative overflow-hidden glow">
+      <!-- Window Bar -->
+      <div class="border-b border-white/5 px-4 py-3 bg-[#0c111d] flex justify-between items-center">
+        <div class="flex gap-1.5">
+          <span class="w-3 h-3 bg-red-500/80 rounded-full"></span>
+          <span class="w-3 h-3 bg-yellow-500/80 rounded-full"></span>
+          <span class="w-3 h-3 bg-green-500/80 rounded-full"></span>
+        </div>
+        <span class="text-xs text-gray-500 font-mono font-medium">Omni AI Extension Mockup</span>
+        <div class="w-10"></div>
+      </div>
+      
+      <!-- Inside Window -->
+      <div class="grid grid-cols-1 md:grid-cols-3 h-[420px] text-left">
+        <!-- Mock Left Navigation (Dashboard Look) -->
+        <div class="hidden md:flex flex-col border-r border-white/5 bg-[#090d16] p-5 shrink-0 justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-indigo-500/20 text-indigo-400 font-bold px-2 py-0.5 rounded border border-indigo-500/30">Dashboard</span>
+            </div>
+            <div class="space-y-1">
+              <div class="px-3 py-2 bg-indigo-500/10 text-indigo-300 text-xs font-bold rounded-lg border border-indigo-500/20 flex items-center gap-2">🤖 Model Settings</div>
+              <div class="px-3 py-2 text-gray-500 text-xs font-semibold hover:text-gray-300 transition flex items-center gap-2">⚡ Prompt Templates</div>
+              <div class="px-3 py-2 text-gray-500 text-xs font-semibold hover:text-gray-300 transition flex items-center gap-2">👑 Pro License</div>
+            </div>
+          </div>
+          <div class="p-3 bg-gradient-to-br from-amber-500/10 to-amber-600/5 border border-amber-500/20 rounded-xl">
+            <h5 class="text-xs font-bold text-amber-400 mb-1">Omni Pro</h5>
+            <p class="text-[10px] text-gray-500 leading-normal">Deploy multiple API keys and custom prompt templates.</p>
+          </div>
+        </div>
+        
+        <!-- Mock Chat Interface (Sidebar Look) -->
+        <div class="col-span-2 flex flex-col bg-[#0b0f19] relative">
+          <!-- Chat Header -->
+          <div class="px-4 py-3.5 border-b border-white/5 bg-[#0d1220] flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-center text-xs flex items-center justify-center">🔵</span>
+              <div>
+                <h4 class="text-xs font-bold text-white leading-tight">DeepSeek</h4>
+                <p class="text-[9px] text-gray-500 leading-none">deepseek-chat</p>
+              </div>
+            </div>
+            <div class="text-[10px] text-gray-400 border border-white/10 px-2.5 py-0.5 rounded-full font-bold">Providers ▾</div>
+          </div>
+          
+          <!-- Mock Chats -->
+          <div class="flex-1 p-4 space-y-4 text-xs overflow-y-auto">
+            <div class="flex gap-2 items-start max-w-[85%] ml-auto justify-end">
+              <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2">
+                Can you explain what Bring Your Own Key means?
+              </div>
+            </div>
+            
+            <div class="flex gap-3.5 items-start">
+              <span class="w-6 h-6 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-sm flex items-center justify-center shrink-0">🤖</span>
+              <div class="bg-slate-900 border border-white/5 text-gray-300 rounded-2xl rounded-tl-sm px-3.5 py-2 leading-relaxed">
+                <span class="font-bold text-indigo-400">BYOK (Bring Your Own Key)</span> means you input your own API keys (from DeepSeek, OpenAI, etc.). You only pay the model providers directly for what you use, with no markups, monthly subscriptions, or intermediate proxy servers.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Input Area -->
+          <div class="p-3 border-t border-white/5 bg-[#0c111d]">
+            <div class="flex items-center gap-2 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2">
+              <span class="text-xs text-gray-500 flex-1">Type message to Omni AI...</span>
+              <button class="bg-indigo-600 hover:bg-indigo-700 text-white p-1.5 rounded-lg text-xs font-bold transition">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Features Section ================= -->
+  <section id="features" class="py-24 bg-[#050914] relative border-y border-white/5">
+    <div class="absolute top-1/2 left-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+    
+    <div class="max-w-6xl mx-auto px-6 md:px-12">
+      <!-- Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-outfit font-black text-3xl sm:text-4xl text-white tracking-tight mb-4">Why Choose Omni AI?</h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-base">We designed Omni AI to be the cleanest, lightest, and most private browser assistant available.</p>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="glass p-6 rounded-3xl hover:border-indigo-500/40 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-lg flex items-center justify-center rounded-xl mb-6">🔑</div>
+            <h3 class="font-bold text-white text-lg mb-2">BYOK Architecture</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Input your own API keys. Paying directly for token usage is up to 90% cheaper than typical monthly copilot subscriptions.</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="glass p-6 rounded-3xl hover:border-indigo-500/40 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-lg flex items-center justify-center rounded-xl mb-6">🔄</div>
+            <h3 class="font-bold text-white text-lg mb-2">Multi-Provider Switch</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Switch seamlessly between DeepSeek, OpenAI, Claude, Gemini, and Groq directly inside your sidebar configuration panel.</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="glass p-6 rounded-3xl hover:border-indigo-500/40 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-lg flex items-center justify-center rounded-xl mb-6">⚡</div>
+            <h3 class="font-bold text-white text-lg mb-2">Custom Prompt Prepend</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Set a global custom command (e.g. "always translate to French") to prepend in the background without cluttering the chat view.</p>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="glass p-6 rounded-3xl hover:border-indigo-500/40 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-lg flex items-center justify-center rounded-xl mb-6">🔒</div>
+            <h3 class="font-bold text-white text-lg mb-2">100% Local Storage</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">All API keys, configurations, and chat histories are saved locally via chrome extension storage. No third party ever sees them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= How It Works Section ================= -->
+  <section id="how-it-works" class="py-24 max-w-5xl mx-auto px-6 md:px-12">
+    <div class="text-center mb-16">
+      <h2 class="font-outfit font-black text-3xl text-white tracking-tight mb-4">How Bring Your Own Key (BYOK) Works</h2>
+      <p class="text-gray-400 max-w-md mx-auto text-sm">Save money and secure your privacy by communicating directly with AI providers in three simple steps.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
+      <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-indigo-500/5 hidden md:block -z-10"></div>
+      
+      <!-- Step 1 -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-indigo-500/20">1</div>
+        <h4 class="font-bold text-white mb-2">Get API Key</h4>
+        <p class="text-gray-400 text-xs leading-relaxed">Sign up on DeepSeek, OpenAI, or Anthropic Console and create your API key (usually comes with free usage credits).</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-indigo-500/20">2</div>
+        <h4 class="font-bold text-white mb-2">Bind Locally</h4>
+        <p class="text-gray-400 text-xs leading-relaxed">Paste your key into the Omni AI dashboard. The key is encrypted and stored locally in your browser storage.</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-indigo-500/20">3</div>
+        <h4 class="font-bold text-white mb-2">Chat Direct</h4>
+        <p class="text-gray-400 text-xs leading-relaxed">Ask questions directly from your browser sidebar. Omni AI connects directly to the API endpoint without intermediate servers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pricing Section ================= -->
+  <section id="pricing" class="py-24 bg-[#050914] relative border-t border-white/5">
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+    
+    <div class="max-w-4xl mx-auto px-6 md:px-12">
+      <!-- Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-outfit font-black text-3xl text-white tracking-tight mb-4">Pricing & Plans</h2>
+        <p class="text-gray-400 text-sm">Deploying premium utilities for productivity. One-time license activation with no monthly limits.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Free Plan -->
+        <div class="glass p-8 rounded-3xl flex flex-col justify-between shadow-lg relative opacity-90">
+          <div>
+            <span class="text-gray-500 text-[10px] font-bold tracking-widest uppercase">Basic</span>
+            <h3 class="font-outfit font-black text-2xl text-white mt-1 mb-2">Omni Free</h3>
+            <div class="text-3xl font-black text-white mb-6">$0 <span class="text-xs font-normal text-gray-500">/ forever</span></div>
+            
+            <ul class="space-y-4 text-xs text-gray-400 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-green-500 text-sm">✓</span> Configure 1 Active API Provider</li>
+              <li class="flex items-center gap-2.5"><span class="text-green-500 text-sm">✓</span> 100% Local Chat History</li>
+              <li class="flex items-center gap-2.5"><span class="text-green-500 text-sm">✓</span> Markdown Code Formatting</li>
+              <li class="flex items-center gap-2.5 text-gray-600 line-through"><span class="text-gray-600 text-sm">✗</span> Multiple API Providers</li>
+              <li class="flex items-center gap-2.5 text-gray-600 line-through"><span class="text-gray-600 text-sm">✗</span> Custom Prompt Templates</li>
+            </ul>
+          </div>
+          
+          <button disabled class="w-full bg-slate-900 border border-white/5 text-gray-400 text-xs font-bold py-3.5 rounded-xl cursor-not-allowed">Current Plan</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="glass border-2 border-amber-400/80 bg-gradient-to-b from-[#11192e] to-[#040813] p-8 rounded-3xl flex flex-col justify-between shadow-xl relative glow-amber">
+          <div class="absolute top-0 right-0 bg-amber-400 text-amber-950 font-outfit font-black text-[9px] px-3.5 py-1 rounded-bl-xl uppercase tracking-widest">👑 Lifetime</div>
+          <div>
+            <span class="text-amber-500 text-[10px] font-bold tracking-widest uppercase flex items-center gap-1">👑 Premium</span>
+            <h3 class="font-outfit font-black text-2xl text-white mt-1 mb-2">Omni Pro</h3>
+            <div class="text-3xl font-black text-amber-400 mb-6">$9.90 <span class="text-xs font-normal text-amber-600/70">/ one-time payment</span></div>
+            
+            <ul class="space-y-4 text-xs text-gray-300 font-medium mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 text-sm">★</span> Unlimited API Providers & Keys</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 text-sm">★</span> Custom Prompt Template Prepending</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 text-sm">★</span> Remove Dashboard Ads & Banner Limits</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 text-sm">★</span> Direct Customer Support Service</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 text-sm">★</span> Lifetime Updates for New Features</li>
+            </ul>
+          </div>
+          
+          <a href="https://www.creem.io/payment/prod_7Lc33Shxy9hAehWF2usBZn" class="block text-center w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-amber-950 font-bold py-3.5 rounded-xl transition text-xs shadow-md shadow-amber-400/10">Upgrade to Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer & Legal ================= -->
+  <footer class="py-12 border-t border-white/5 px-6 md:px-12 bg-[#02050c]">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-6.5 h-6.5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xs">✨</div>
+        <span class="font-outfit font-black text-base tracking-tight text-white">Omni AI</span>
+      </div>
+      
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-500">
+        <a href="javascript:void(0)" onclick="openModal('privacy-modal')" class="hover:text-gray-300 transition">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="openModal('terms-modal')" class="hover:text-gray-300 transition">Terms of Service</a>
+        <span class="text-gray-700">|</span>
+        <span>Support: <a href="mailto:jmeng607@gmail.com" class="text-indigo-400 font-semibold hover:underline">jmeng607@gmail.com</a></span>
+      </div>
+
+      <p class="text-[10px] text-gray-600">&copy; 2026 Omni AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ================= Privacy Policy Modal ================= -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 hidden">
+    <div class="glass w-full max-w-2xl rounded-3xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-[#070b14]">
+        <h3 class="font-bold text-white text-lg">Privacy Policy</h3>
+        <button onclick="closeModal('privacy-modal')" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-400 leading-relaxed">
+        <p class="text-white font-semibold">Last Updated: May 30, 2026</p>
+        <p>Omni AI ("we", "our", or "us") is dedicated to protecting your privacy. This Privacy Policy outlines how our browser extension collects, stores, and handles your information.</p>
+        
+        <h4 class="font-bold text-white text-sm mt-4">1. Data Storage & Security</h4>
+        <p>Omni AI utilizes a Bring Your Own Key (BYOK) architecture. **All API Keys, configurations, and conversation histories are stored strictly in your browser's local storage (`chrome.storage.local`).**</p>
+        <p>We do not operate any intermediate servers to proxy your requests. Your data is never uploaded, transferred, shared, or processed by us or any third parties, except the specific AI providers (OpenAI, DeepSeek, Anthropic, Google) you choose to configure.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">2. Interaction with Third-Party APIs</h4>
+        <p>When you chat using Omni AI, the extension sends your prompt and chat history directly to the official API endpoints of the providers you have configured. These transmissions are encrypted via secure HTTPS protocols. Your credentials and usage are subject to the respective privacy policies of those provider companies (e.g., DeepSeek Privacy Policy, OpenAI Terms & Policies).</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">3. Pro License Verification</h4>
+        <p>If you choose to purchase an Omni Pro License, your license activation key is verified against a lightweight worker script to validate activation. No personal identifier information is sent or logged during this process.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">4. Changes to This Policy</h4>
+        <p>We may update our Privacy Policy from time to time. Any changes will be reflected by updating the "Last Updated" date at the top of this document.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">5. Contact Support</h4>
+        <p>If you have any questions, feedback, or concerns regarding your privacy, please feel free to email us at <a href="mailto:jmeng607@gmail.com" class="text-indigo-400 font-bold hover:underline">jmeng607@gmail.com</a>.</p>
+      </div>
+      <div class="px-6 py-4 border-t border-white/5 flex justify-end bg-[#070b14]">
+        <button onclick="closeModal('privacy-modal')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-xl transition text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Terms of Service Modal ================= -->
+  <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 hidden">
+    <div class="glass w-full max-w-2xl rounded-3xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-[#070b14]">
+        <h3 class="font-bold text-white text-lg">Terms of Service</h3>
+        <button onclick="closeModal('terms-modal')" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-400 leading-relaxed">
+        <p class="text-white font-semibold">Last Updated: May 30, 2026</p>
+        <p>Welcome to Omni AI. By downloading, installing, or using our browser extension, you agree to comply with and be bound by these Terms of Service.</p>
+        
+        <h4 class="font-bold text-white text-sm mt-4">1. License & Usage</h4>
+        <p>Omni AI grants you a personal, non-exclusive, non-transferable, revocable license to use the extension. You are responsible for ensuring your usage complies with all applicable local regulations and browser store policies.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">2. Bring Your Own Key (BYOK) Responsibility</h4>
+        <p>Omni AI is a client-side interface tool. We do not provide API access credits or keys. You must acquire your own API keys from LLM providers. **You are solely responsible for any costs, usage bills, or token charges incurred on your keys directly by the provider platforms.**</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">3. Pro License Code Purchase & Refunds</h4>
+        <p>The Pro License is sold via Creem. A purchase yields a digital license activation key that activates premium features locally. Since this is a digital product instantly delivered, refund policies are handled under Creem terms. For support or refund queries, contact <a href="mailto:jmeng607@gmail.com" class="text-indigo-400 font-bold hover:underline">jmeng607@gmail.com</a>.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">4. Disclaimer of Warranty</h4>
+        <p>Omni AI is provided "as is" and "as available", without warranty of any kind, express or implied. We do not warrant that the utility will be error-free, uninterrupted, or fully compatible with future browser API updates.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">5. Limitation of Liability</h4>
+        <p>In no event shall Omni AI, its developers, or affiliates be liable for any direct, indirect, incidental, or consequential damages (including, but not limited to, loss of data, API rate limits, or billing charges on your LLM API accounts) arising out of the use or inability to use this extension.</p>
+
+        <h4 class="font-bold text-white text-sm mt-4">6. Contact Support</h4>
+        <p>For any inquiries regarding these terms, please contact us at <a href="mailto:jmeng607@gmail.com" class="text-indigo-400 font-bold hover:underline">jmeng607@gmail.com</a>.</p>
+      </div>
+      <div class="px-6 py-4 border-t border-white/5 flex justify-end bg-[#070b14]">
+        <button onclick="closeModal('terms-modal')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-xl transition text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal JavaScript Controller ================= -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden'; // Lock scroll
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = ''; // Unlock scroll
+    }
+    // Close modal on background click
+    window.onclick = function(event) {
+      if (event.target.classList.contains('bg-black/80')) {
+        event.target.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+  </script>
+
+</body>
+</html>
